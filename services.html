@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Signature Services - Roxy Zaks Luxe</title>
+    <meta name="description"
+        content="Explore our complete range of premium hair, beauty, grooming, spa, and wellness services.">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/images/logo-full.png" type="image/png">
+    <link rel="icon" href="assets/images/logo-full.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/logo-full.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Deep Maroon Theme Variables & Overrides */
+        :root {
+            --color-bg-primary: #2d0a0a;
+            /* Deep Maroon */
+            --color-bg-secondary: #3d0d0d;
+            --color-accent: #D4AF37;
+            /* Gold */
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            background-image: url('assets/images/services-bg.webp');
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* --- Services Hero --- */
+        .services-hero {
+            padding: 180px 0 60px;
+            text-align: center;
+        }
+
+        .services-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .services-hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* --- Service Cards --- */
+        .service-detail-section {
+            padding: 40px 0 100px;
+        }
+
+        .service-card {
+            display: flex;
+            align-items: stretch;
+            /* Ensure full height stretch */
+            background: rgba(45, 10, 10, 0.85);
+            /* Semi-transparent maroon */
+            border: 1px solid var(--color-accent);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            height: 400px;
+            /* Fixed height for premium consistency */
+        }
+
+        .service-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-card-content {
+            flex: 1;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            /* Center content vertically */
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .service-card-image {
+            flex: 1.2;
+            /* Give image slightly more width for impact */
+            height: 100%;
+            overflow: hidden;
+            /* For zoom effect */
+            position: relative;
+        }
+
+        .service-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Ultra smooth premium transition */
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+            transform-origin: center center;
+            filter: brightness(0.95);
+            /* Slight dim for mood */
+        }
+
+        .service-card:hover .service-card-image img {
+            transform: scale(1.08);
+            /* Smoother, less aggressive zoom */
+            filter: brightness(1.1);
+            /* Brighten on hover for focus */
+        }
+
+        /* Pill Buttons */
+
+
+        /* Mobile Responsiveness */
+        @media (max-width: 900px) {
+            .services-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .service-card,
+            .service-card:nth-child(even) {
+                flex-direction: column-reverse;
+                /* Image on top */
+                height: auto;
+                /* Auto height for mobile */
+            }
+
+            .service-card-image {
+                flex: auto;
+                width: 100%;
+                height: 250px;
+                /* Fixed height for mobile image */
+            }
+
+            .service-card-content {
+                padding: 30px 20px;
+                text-align: center;
+                flex: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo-gold.png" alt="Roxy Zaks Luxe" class="logo-img">
+            </a>
+            <nav class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="services.html" class="active" style="color: var(--color-accent);">Services</a></li>
+                    <li><a href="bridal.html">Bridal</a></li>
+                    <li><a href="groom.html">Groom</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Branches</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pantheerankave.html">Pantheerankave</a></li>
+                            <li><a href="feroke-chungam.html">Feroke - Chungam</a></li>
+                            <li><a href="arakkinar.html">Arakkinar</a></li>
+                            <li><a href="kinasseri.html">Kinasseri</a></li>
+                            <li><a href="azhichavattam.html">Azhichavattam</a></li>
+                            <li><a href="karaparamba.html">Karaparamba</a></li>
+                            <li><a href="narikkuni.html">Narikkuni</a></li>
+
+                        </ul>
+                    </li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <a href="#booking" class="btn-navbar">Book Now</a>
+                <div class="mobile-menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Hero -->
+    <section class="services-hero fade-up">
+        <div class="container">
+            <h1 class="">EXPERIENCE OUR <br>SIGNATURE SERVICES</h1>
+            <p>We offer a complete range of hair, beauty, grooming, spa, and wellness services under one roof for every
+                age, gender, and occasion.</p>
+        </div>
+    </section>
+
+    <!-- Services Cards List -->
+    <section class="service-detail-section">
+        <div class="container">
+
+            <!-- Card 1: Hair Care & Styling -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>HAIR CARE & STYLING</h3>
+                    <p>Our expert stylists deliver precision haircuts, professional styling, and custom colour solutions
+                        that suit your face shape, personality, and lifestyle.</p>
+                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/services/se2.webp" alt="Hair Care" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Card 2: Hair Treatments -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>HAIR TREATMENTS</h3>
+                    <p>Revive and repair your hair with advanced treatments designed to restore strength, shine, and
+                        manageability.</p>
+                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/services/se.webp" alt="Hair Care" loading="lazy">
+
+                </div>
+            </div>
+
+            <!-- Card 3: Beauty & Makeup -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>BEAUTY & MAKEUP</h3>
+                    <p>Enhance your natural beauty with professional makeup and skincare services tailored for every
+                        occasion.</p>
+                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/services/se3.webp" alt="Beauty & Makeup" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Card 4: Spa & Wellness -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>SPA & WELLNESS</h3>
+                    <p>Relax and recharge with our therapeutic spa services designed to relieve stress and rejuvenate
+                        your body and mind.</p>
+                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/services/se4.webp" alt="Spa & Wellness" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Card 5: Grooming Services -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>GROOMING SERVICES</h3>
+                    <p>Our exceptional grooming services focus on clean, confident, and modern looks for the modern
+                        gentleman.</p>
+                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/bride/s1.webp" alt="Grooming Services" loading="lazy">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="premium-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo"><img src="assets/images/logo-gold.webp"
+                            alt="Roxy Zaks Luxe" class="logo-img" loading="lazy"></a>
+                    <p class="footer-desc">Experience the pinnacle of hair and beauty luxury. Where artistry meets
+                        relaxation, 24 hours a day.</p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="bridal.html">Bridal</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact & Hours -->
+                <div class="footer-col footer-contact">
+                    <h4>Visit Us</h4>
+                    <p>📍 Mavoor Road, Kozhikode</p>
+                    <p>📞 95449 34422</p>
+                    <p>🕒 Open 24/7</p>
+                </div>
+
+                <!-- Col 4: Newsletter -->
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Roxy Zaks Luxe Salon. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Book your Experience</h2>
+            <form id="bookingForm"><input type="hidden" name="access_key" value="250f1b30-b153-4b09-a19c-5ad15f23dc48">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service</label>
+                    <select id="service" name="service" class="form-control">
+                        <option value="Hair Cut & Styling">Hair Cut & Styling</option>
+                        <option value="Hair Treatment">Hair Treatment</option>
+                        <option value="Beauty & Makeup">Beauty & Makeup</option>
+                        <option value="Spa & Wellness">Spa & Wellness</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+                <div class="form-status"></div>
+                <button type="submit" class="btn btn-gold btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-wrapper">
+        <div class="whatsapp-badge">1500+ Daily Visits</div>
+
+        <!-- Popup Menu -->
+        <div class="whatsapp-popup" id="whatsappPopup">
+            <a href="https://wa.me/919544934422" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                PARAYANCHERI
+            </a>
+            <a href="https://wa.me/919544934457" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                FEROKE
+            </a>
+            <a href="https://wa.me/919544934434" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                KARAPARAMBA
+            </a>
+            <a href="https://wa.me/919544934411" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                Other Branches
+            </a>
+        </div>
+
+        <!-- Toggle Button -->
+        <div class="whatsapp-float toggle-whatsapp">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                class="whatsapp-icon">
+            <span class="whatsapp-tooltip">Chat with Roxy Zaks</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <div class="cursor-dot"></div>
+</body>
+
+</html>

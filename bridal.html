@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridal Makeover - Roxy Zaks Luxe Salon</title>
+    <meta name="description"
+        content="Your big day deserves nothing less than perfection. Explore our bespoke bridal makeover services at Roxy Zaks Luxe Salon.">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/images/logo-full.png" type="image/png">
+    <link rel="icon" href="assets/images/logo-full.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/logo-full.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Deep Maroon Theme Variables & Overrides */
+        :root {
+            --color-bg-primary: #2d0a0a;
+            /* Deep Maroon */
+            --color-bg-secondary: #3d0d0d;
+            /* Slightly lighter maroon */
+            --color-accent: #D4AF37;
+            /* Gold */
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            /* Optional: Add a pattern overlay if available, e.g. url('assets/images/services-bg.webp') */
+            background-image: url('assets/images/services-bg.webp');
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* --- Hero Section (Split Layout) --- */
+        .bridal-hero {
+            padding: 160px 0 80px;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bridal-hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .bridal-hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .bridal-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--color-accent);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .bridal-hero h1 span {
+            display: block;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-top: 10px;
+            font-weight: 400;
+        }
+
+        .bridal-hero p {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .bridal-hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .bridal-hero-image img {
+            width: 100%;
+            border-radius: 10px;
+            /* Minimal radius */
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Intro Section --- */
+        .bridal-intro {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .bridal-intro h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bridal-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* --- Service Cards Section --- */
+        .service-detail-section {
+            padding: 60px 0;
+        }
+
+        .service-card {
+            display: flex;
+            align-items: center;
+            background: rgba(45, 10, 10, 0.8);
+            /* Semi-transparent maroon */
+            border: 1px solid var(--color-accent);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            /* Keep height consistent if needed, but flex handles content */
+        }
+
+        .service-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-card-content {
+            flex: 1;
+            padding: 50px;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+
+
+        .service-card-image {
+            flex: 1;
+            height: 400px;
+        }
+
+        .service-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Gallery Overlay Override --- */
+        .branch-media-section {
+            background-color: transparent !important;
+            padding-top: 40px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 900px) {
+            .bridal-hero .container {
+                flex-direction: column-reverse;
+                /* Text on top usually better, but design might prefer image top. Let's stack naturally text top */
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .bridal-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .bridal-hero h1 span {
+                font-size: 1.5rem;
+            }
+
+            .service-card,
+            .service-card:nth-child(even) {
+                flex-direction: column-reverse;
+                /* Image on top */
+            }
+
+            .service-card-image {
+                width: 100%;
+                height: 250px;
+            }
+
+            .service-card-content {
+                padding: 30px 20px;
+                text-align: center;
+            }
+        }
+
+        /* Specialized 3-column grid for vertical images in bridal page */
+        .branch-gallery-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .branch-gallery-grid .gallery-item {
+            height: 550px;
+            /* Vertical orientation */
+        }
+
+        @media (max-width: 900px) {
+            .branch-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2 columns on tablet/smaller desktop */
+            }
+
+            .branch-gallery-grid .gallery-item {
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .branch-gallery-grid {
+                grid-template-columns: 1fr;
+                /* Stack on mobile */
+            }
+
+            .branch-gallery-grid .gallery-item {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Navbar remains untouched in structure, but colors might adapt via CSS variables over time) -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo-gold.webp" alt="Roxy Zaks Luxe" class="logo-img">
+            </a>
+            <nav class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="bridal.html" class="active" style="color: var(--color-accent);">Bridal</a></li>
+                    <li><a href="groom.html">Groom</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Branches</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pantheerankave.html">Pantheerankave</a></li>
+                            <li><a href="feroke-chungam.html">Feroke - Chungam</a></li>
+                            <li><a href="arakkinar.html">Arakkinar</a></li>
+                            <li><a href="kinasseri.html">Kinasseri</a></li>
+                            <li><a href="azhichavattam.html">Azhichavattam</a></li>
+                            <li><a href="karaparamba.html">Karaparamba</a></li>
+                            <li><a href="narikkuni.html">Narikkuni</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <a href="#booking" class="btn-navbar">Book Now</a>
+                <div class="mobile-menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Split Hero Section -->
+    <section class="bridal-hero fade-up">
+        <div class="container">
+            <div class="bridal-hero-content">
+                <h1>
+                    Roxy Zaks Bridal
+                    <span>Elevate Your Wedding Beauty</span>
+                </h1>
+                <p>Designed for the modern bride. We bring your dream look to life with bespoke artistry, premium care,
+                    and a touch of magic.</p>
+                <!-- <a href="#booking" class="btn btn-gold">Free Consultation</a> -->
+            </div>
+            <div class="bridal-hero-image">
+                <!-- Using one of the bridal images here -->
+                <img src="assets/images/bride/young-beautiful-stylish-woman-wedding-dress.webp" alt="Roxy Zaks Bride">
+            </div>
+        </div>
+    </section>
+
+    <!-- Graceful Intro -->
+    <section class="bridal-intro fade-up">
+        <div class="container">
+            <h2>A Luxury Experience Designed For You</h2>
+            <p>We are not just about makeup; we are about the experience. From the first consultation to the final
+                touch-up, our team is dedicated to making you feel radiant, confident, and calm.</p>
+        </div>
+    </section>
+
+    <!-- Services Cards -->
+    <section class="service-detail-section">
+        <div class="container">
+
+            <!-- Card 1: Expert Personalisation -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <div style="font-size: 3rem; color: var(--color-accent); margin-bottom: 20px;">
+                        <!-- Optional Icon/graphic could go here -->
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>Expert Personalisation</h3>
+                    <p>Every face is unique. We customize your look based on your skin tone, facial features, and
+                        wedding theme. A truly bespoke experience awaits you.</p>
+                    <a href="#booking" class="pill-btn">Book Now</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/bride/elegant-indian-bride-adorning-herself-with-jewelry.webp"
+                        alt="Professional Artists">
+
+                </div>
+            </div>
+
+            <!-- Card 2: Professional Artists -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>Professional Artists</h3>
+                    <p>Our team comprises certified senior artists with years of experience in high-fashion and bridal
+                        makeup. Trust your big day to the best hands in the industry.</p>
+                    <a href="#booking" class="pill-btn">Book Now</a>
+                </div>
+                <div class="service-card-image">
+                    <!-- Standard salon image as placeholder if specific artist pic needed -->
+                    <img src="assets/images/bride/s1.webp" alt="Bridal Personalization">
+                </div>
+            </div>
+
+            <!-- Card 3: Premium Products -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>Premium Products</h3>
+                    <p>We invest in luxury. Using only world-renowned brands ensures your makeup stays flawless,
+                        photo-ready, and comfortable all day (and night) long.</p>
+                    <a href="#booking" class="pill-btn">Book Now</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/bride/s2.webp" alt="Premium Products">
+                </div>
+            </div>
+
+            <!-- Card 4: Stress-Free -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>Stress-Free Experience</h3>
+                    <p>Sit back and relax. We manage the timeline and details so you can focus on making memories. Your
+                        peace of mind is our priority.</p>
+                    <a href="#booking" class="pill-btn">Book Now</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/bride/s3.webp" alt="Stress Free">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Real Brides Gallery -->
+    <section class="branch-media-section">
+        <div class="container fade-up">
+            <h2 class="section-title text-center"
+                style="font-size: 2.5rem; color: var(--color-accent); margin-bottom: 20px;">Real Brides</h2>
+            <p class="section-desc text-center">Moments of pure joy and elegance, captured forever.</p>
+
+            <div class="branch-gallery-grid">
+                <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride1.webp" alt="Real Bride 1">
+                </div>
+                <!-- <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride2.webp" alt="Real Bride 2">
+                </div>
+                <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride3.webp" alt="Real Bride 3"></div>
+                <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride4.webp" alt="Real Bride 4"></div>
+                <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride5.webp" alt="Real Bride 5">
+                </div> -->
+                <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride6.webp" alt="Real Bride 6">
+                </div>
+                <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride06.webp" alt="Real Bride 7">
+                </div>
+                <!-- <div class="gallery-item"><img loading="lazy" src="assets/images/bride/bride8.webp" alt="Real Bride 8">
+                </div> -->
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="premium-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/images/logo-gold.webp" alt="Roxy Zaks Luxe" class="logo-img">
+                    </a>
+                    <p class="footer-desc">Experience the pinnacle of hair and beauty luxury. Where artistry meets
+                        relaxation, 24 hours a day.</p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="bridal.html">Bridal</a></li>
+                        <li><a href="index.html#locations">Locations</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact -->
+                <div class="footer-col footer-contact">
+                    <h4>Visit Us</h4>
+                    <p>Mavoor Road, Kozhikode</p>
+                    <p>95449 34422</p>
+                    <p>Open 24/7</p>
+                </div>
+
+                <!-- Col 4: Newsletter -->
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Roxy Zaks Luxe Salon. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Book Consultant</h2>
+            <form id="bookingForm"><input type="hidden" name="access_key" value="250f1b30-b153-4b09-a19c-5ad15f23dc48">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service</label>
+                    <select id="service" name="service" class="form-control">
+                        <option value="Bridal Consultation">Bridal Consultation</option>
+                        <option value="Bridal Trial">Bridal Trial</option>
+                        <option value="Wedding Package">Wedding Package</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+                <div class="form-status"></div>
+                <button type="submit" class="btn btn-gold btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-wrapper">
+        <div class="whatsapp-badge">1500+ Daily Visits</div>
+
+        <!-- Popup Menu -->
+        <div class="whatsapp-popup" id="whatsappPopup">
+            <a href="https://wa.me/919544934422" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                PARAYANCHERI
+            </a>
+            <a href="https://wa.me/919544934457" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                FEROKE
+            </a>
+            <a href="https://wa.me/919544934434" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                KARAPARAMBA
+            </a>
+            <a href="https://wa.me/919544934411" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                Other Branches
+            </a>
+        </div>
+
+        <!-- Toggle Button -->
+        <div class="whatsapp-float toggle-whatsapp">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                class="whatsapp-icon">
+            <span class="whatsapp-tooltip">Chat with Roxy Zaks</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roxy Zaks Luxe - Calicut’s 24/7 Luxury Salon</title>
+    <meta name="description"
+        content="Roxy Zaks Luxe Salon is Calicut’s premier destination for luxury hair, beauty, and grooming services. Open 24 hours a day.">
+    <link rel="preload" as="image" href="assets/images/hero-poster.webp">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="assets/images/logo-full.png" type="image/png">
+    <link rel="icon" href="assets/images/logo-full.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/logo-full.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="stats.css">
+</head>
+
+<body>
+
+
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="assets/images/logo-gold.webp" alt="Roxy Zaks Luxe" class="logo-img">
+            </a>
+            <nav class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="bridal.html">Bridal</a></li>
+                    <li><a href="groom.html">Groom</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Branches</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="pantheerankave.html">Pantheerankave</a></li>
+                            <li><a href="feroke-chungam.html">Feroke - Chungam</a></li>
+                            <li><a href="arakkinar.html">Arakkinar</a></li>
+                            <li><a href="kinasseri.html">Kinasseri</a></li>
+                            <li><a href="azhichavattam.html">Azhichavattam</a></li>
+                            <li><a href="karaparamba.html">Karaparamba</a></li>
+                            <li><a href="narikkuni.html">Narikkuni</a></li>
+
+                        </ul>
+                    </li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <a href="#" class="btn-navbar">Book Now <span class="status-badge">24/7</span></a>
+                <div class="mobile-menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero-scroll-wrapper">
+        <section id="home" class="hero">
+            <div class="video-background" id="heroVideoBg">
+                <video autoplay muted loop playsinline poster="assets/images/hero-poster.webp">
+                    <source src="./assets/video/ff.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+
+            <!-- New Pattern Overlay for Fade Up Effect -->
+            <!-- <div class="hero-pattern-overlay" id="heroPatternOverlay"></div> -->
+
+            <div class="container hero-content">
+                <div class="hero-text spotlight-group fade-up">
+                    <h1 class="hover-text"><span class="spotlight-text"><span>Re</span>defining Beauty,<br>Anytime You
+                            Need
+                            It.</span>
+                    </h1>
+
+                    <h2 class="hero-subtitle hover-text"><span class="spotlight-text">Calicut's 24/7 Luxury
+                            Salon.</span>
+                    </h2>
+
+                    <!-- Spotlight Overlay (Hidden per user request but keeping text synced just in case) -->
+                    <div class="spotlight-overlay" aria-hidden="true" style="display: none;">
+                        <h1 class="hover-text">Redefining Beauty,<br>Anytime You Need It.</h1>
+
+                        <h2 class="hero-subtitle hover-text">Calicut's 24/7 Luxury Salon.</h2>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="#booking" class="btn btn-gold icon-btn">BOOK APPOINTMENT <span>→</span></a>
+                        <a href="#services" class="btn btn-outline">EXPLORE SERVICES</a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.querySelector('.hero-scroll-wrapper');
+            const patternOverlay = document.getElementById('heroPatternOverlay');
+
+            if (!wrapper || !patternOverlay) {
+                console.error('Hero elements not found');
+                return;
+            }
+
+            function updateHero() {
+                const rect = wrapper.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                const scrollDistance = -rect.top;
+                const progress = scrollDistance / windowHeight;
+
+                // Logic:
+                // 0% - 100%: REFINED & SUBTLE
+                // Just a clean, premium fade up. No heavy 3D effects.
+
+                const easedProgress = progress; // Linear or simple
+
+                // Overlay: Slides up gently (30% of screen)
+                let translateY = (windowHeight * 0.3) * (1 - progress);
+                let scaleOverlay = 1.0; // No zooming
+
+                // Video: Just fades out
+                let videoOpacity = 1 - progress;
+
+                // Text: Subtle Parallax
+                const heroContent = document.querySelector('.hero-content');
+                let contentTranslate = -(windowHeight * 0.1) * progress; // Small move up
+                let contentOpacity = 1 - (progress * 1.5);
+
+                if (contentOpacity < 0) contentOpacity = 0;
+
+                // Apply Styles
+                patternOverlay.style.opacity = progress;
+                patternOverlay.style.transform = `translateY(${translateY}px)`;
+
+                const videoBg = document.getElementById('heroVideoBg');
+                if (videoBg) {
+                    videoBg.style.transform = 'none'; // Reset scale/rotate
+                    videoBg.style.filter = 'none'; // Reset blur
+                    videoBg.style.opacity = videoOpacity;
+                }
+
+                if (heroContent) {
+                    heroContent.style.transform = `translateY(${contentTranslate}px)`;
+                    heroContent.style.opacity = contentOpacity;
+                }
+
+                // Debug log (remove later)
+                // console.log(`Progress: ${progress.toFixed(2)}, Opacity: ${opacity.toFixed(2)}`);
+            }
+
+            window.addEventListener('scroll', () => requestAnimationFrame(updateHero));
+            // Run once on load to set initial state
+            updateHero();
+        });
+    </script>
+    <div class="content-wrapper">
+        <!-- Brand Partners Section -->
+        <section class="brands-section">
+            <div class="container">
+                <div class="brands-marquee">
+                    <div class="brands-track">
+
+
+                        <img src="assets/images/brands/b1.webp" alt="Wella" class="brand-logo" loading="lazy">
+                        <img src="assets/images/brands/b2.webp" alt="Schwarzkopf" class="brand-logo" loading="lazy">
+                        <img src="assets/images/brands/loreal.webp" alt="L'Oreal Professionnel" class="brand-logo"
+                            loading="lazy">
+                        <img src="assets/images/brands/kerastate.webp" alt="Kerastase" class="brand-logo"
+                            loading="lazy">
+                        <img src="assets/images/brands/olaplex.webp" alt="Olaplex" class="brand-logo" loading="lazy">
+
+                        <!-- Duplicate for infinite scroll -->
+                        <img src="assets/images/brands/b1.webp" alt="Wella" class="brand-logo" loading="lazy">
+                        <img src="assets/images/brands/b2.webp" alt="Schwarzkopf" class="brand-logo" loading="lazy">
+                        <img src="assets/images/brands/loreal.webp" alt="L'Oreal Professionnel" class="brand-logo"
+                            loading="lazy">
+                        <img src="assets/images/brands/kerastate.webp" alt="Kerastase" class="brand-logo"
+                            loading="lazy">
+                        <img src="assets/images/brands/olaplex.webp" alt="Olaplex" class="brand-logo" loading="lazy">
+
+                    </div>
+                </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section services-section">
+            <div class="container text-center fade-up">
+                <h1 class="services-title about-title">Our Signature Services</h1>
+                <p class="about-desc-premium">We offer a complete range of hair, beauty, grooming, spa, and wellness
+                    services under one roof for every age, gender, and occasion.</p>
+            </div>
+            <div class="services-scroller">
+                <div class="services-track">
+
+                    <!-- Card 1: Hair Care & Styling -->
+                    <div class="service-card-modern">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/services/se2.webp" alt="Hair Care Style 1" draggable="false"
+                                loading="lazy">
+                            <!-- <img src="assets/images/services/s2.png" alt="Hair Care Style 2" loading="lazy"
+                            draggable="false"> -->
+                        </div>
+                        <div class="service-overlay">
+                            <a href="services.html" class="pill-btn">Hair Care & Styling ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Hair Treatments -->
+                    <div class="service-card-modern">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/services/se.webp" alt="Hair Treatments" draggable="false"
+                                loading="lazy">
+                            <!-- <img src="assets/images/services/s4.png" alt="Hair Treatments View 2" loading="lazy"
+                            draggable="false"> -->
+                        </div>
+                        <div class="service-overlay">
+                            <a href="services.html" class="pill-btn">Hair Treatments ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Beauty & Makeup -->
+                    <div class="service-card-modern">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/services/makeup.webp" alt="Beauty" draggable="false" loading="lazy">
+
+                        </div>
+                        <div class="service-overlay">
+                            <a href="services.html" class="pill-btn">Beauty & Makeup ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Spa & Wellness -->
+                    <div class="service-card-modern">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/services/massage.webp" alt="Spa" draggable="false" loading="lazy">
+                            <!-- <img src="assets/images/service-nail.jpg" alt="Spa View 2" loading="lazy" draggable="false"> -->
+                        </div>
+                        <div class="service-overlay">
+                            <a href="services.html" class="pill-btn">Spa & Wellness ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Grooming Services -->
+                    <div class="service-card-modern">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/services/grooming.webp" alt="Grooming" draggable="false"
+                                loading="lazy">
+                        </div>
+                        <div class="service-overlay">
+                            <a href="services.html" class="pill-btn">Grooming Services ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Nail Art -->
+                    <div class="service-card-modern">
+                        <div class="card-image-wrapper">
+                            <img src="assets/images/services/nail.webp" alt="Nail Art" draggable="false" loading="lazy">
+                        </div>
+                        <div class="service-overlay">
+                            <a href="services.html" class="pill-btn">Nail Art ↗</a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container about-container fade-up">
+                <!-- Left: Text Content -->
+                <div class="about-content">
+                    <span class="about-label">Our Story</span>
+                    <h1 class="about-title-premium">A Decade of
+                        <br>Beauty Excellence
+                    </h1>
+                    <p class="about-desc-premium">
+                        ROXY ZAKS Luxe Salon, located on Mavoor Road, Calicut, is recognized as one of the finest unisex
+                        salons in the city.
+                        Established in 2014 by Mr. Anas Palakkandy, ROXY ZAKS has grown from a single outlet into a
+                        trusted
+                        network of
+                        10 successful branches across Kozhikode, earning its place among the leading salon brands in
+                        South
+                        India.
+                        <br><br>
+                        We specialize in professional hair cutting, hair coloring, keratin treatments, hair smoothening,
+                        bridal makeup,
+                        skincare, and complete grooming services.
+                        With expert stylists, luxurious interiors, and premium international products, we deliver an
+                        exceptional salon
+                        experience tailored to every client.
+                        Whether you’re seeking a trendy haircut, a complete makeover, or an elegant bridal package, ROXY
+                        ZAKS Luxe Salon
+                        guarantees stunning results—every time.
+                    </p>
+
+                    <a href="#contact" class="btn btn-gold">Discover More</a>
+                </div>
+
+                <!-- Right: Image with Overlap -->
+                <div class="about-image-wrapper">
+                    <img src="assets/images/owner/s1.webp" alt="Roxy Zaks Team" class="about-img-main" loading="lazy">
+                    <div class="about-img-border"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Branches Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container text-center fade-up">
+                <h1 class="about-title-premium">Because Every Visit Should Feel Special</h1>
+                <p class="about-desc-premium">Reach out today and enjoy a salon experience designed around your comfort,
+                    style, and confidence.</p>
+
+                <!-- Stats Grid Showcase -->
+                <div class="stats-grid scroll-trigger">
+                    <!-- Card 1 -->
+                    <div class="stats-card">
+                        <h2 class="stats-number">50,000+</h2>
+                        <p class="stats-label">HAPPY CUSTOMERS<br>SERVED</p>
+                        <div class="stats-icon">👥</div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="stats-card">
+                        <h2 class="stats-number">1500+</h2>
+                        <p class="stats-label">DAILY<br>VISITS</p>
+                        <div class="stats-icon">📅</div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="stats-card">
+                        <h2 class="stats-number">1,500+</h2>
+                        <p class="stats-label">5-STAR REVIEWS</p>
+                        <div class="stats-icon">⭐</div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="stats-card">
+                        <h2 class="stats-number">85%</h2>
+                        <p class="stats-label">REPEAT CLIENTELE<br>RATE</p>
+                        <div class="stats-icon">🔄</div>
+                    </div>
+                </div>
+
+                <!-- Head Office (Premium Card) -->
+                <div class="premium-contact-card fade-up">
+                    <div class="contact-card-left">
+                        <h3>Roxy Zaks Head Office</h3>
+                        <p>Mavoor Road, Parayancheri, Kottoli,<br>Kozhikode, Kerala – 673016</p>
+                    </div>
+                    <div class="contact-card-right">
+                        <span class="contact-highlight">95449 34433</span>
+                        <!-- <a href="https://www.roxyzaks.com" class="contact-web">www.roxyzaks.com</a> -->
+                    </div>
+                </div>
+
+                <!-- Branches Accordion (Full Width) -->
+                <h3
+                    style="color: var(--color-accent); margin-bottom: 40px; font-family: var(--font-heading); font-size: 2.5rem;">
+                    OUR BRANCHES</h3>
+
+                <div class="locations-accordion">
+                    <!-- 1. Pantheerankave -->
+                    <div class="acc-item">
+                        <img src="assets/images/PANTHEERANKAVE/Pantheerankavu.webp" alt="Pantheerankave" class="acc-bg"
+                            loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">01</span>
+                                <h3>Pantheerankave</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Experience luxury at our Pantheerankave hub.</p>
+                                <a href="pantheerankave.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Feroke - Chungam -->
+                    <div class="acc-item">
+                        <img src="assets/images/FEROKE/Feroke.webp" alt="Feroke - Chungam" class="acc-bg"
+                            loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">02</span>
+                                <h3>Feroke - Chungam</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Premium styling services in Feroke - Chungam.</p>
+                                <a href="feroke-chungam.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Arakkinar -->
+                    <div class="acc-item">
+                        <img src="assets/images/Arakkinar/Arakkinar.webp" alt="Arakkinar" class="acc-bg" loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">03</span>
+                                <h3>Arakkinar</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Your destination for beauty in Arakkinar.</p>
+                                <a href="arakkinar.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Kinasseri -->
+                    <div class="acc-item">
+                        <img src="assets/images/Kinasseri/kinassery.webp" alt="Kinasseri" class="acc-bg" loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">04</span>
+                                <h3>Kinasseri</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Luxury care at Kinasseri.</p>
+                                <a href="kinasseri.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="locations-accordion">
+                    <!-- 5. Azhichavattam -->
+                    <div class="acc-item">
+                        <img src="assets/images/Azhichavattam/azchavattom.webp" alt="Azhichavattam" class="acc-bg"
+                            loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">05</span>
+                                <h3>Azhichavattam</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Visit our Azhichavattam branch today.</p>
+                                <a href="azhichavattam.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Feroke - Chungam -->
+                    <div class="acc-item">
+                        <img src="assets/images/karaparamba/karaparamba.webp" alt="Karaparamba" class="acc-bg"
+                            loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">06</span>
+                                <h3>Karaparamba</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Premium styling services in Karaparamba.</p>
+                                <a href="karaparamba.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Arakkinar -->
+                    <div class="acc-item">
+                        <img src="assets/images/Narikkuni/freepik__enhance__32289.webp" alt="Narikkuni" class="acc-bg"
+                            loading="lazy">
+                        <div class="acc-content">
+                            <div class="acc-header">
+                                <span class="acc-num">07</span>
+                                <h3>Narikkuni</h3>
+                            </div>
+                            <div class="acc-body">
+                                <p>Your destination for beauty in Narikkuni.</p>
+                                <a href="narikkuni.html" class="btn-location-visit">View Location</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+
+            <p
+                style="margin-top: 60px; font-family: var(--font-heading); color: var(--color-accent); font-size: 1.5rem; letter-spacing: 2px;">
+                Luxury beauty experiences, now closer to you.</p>
+
+    </div>
+    </section>
+
+
+    <!-- Highlights/Why Us Section -->
+    <section class="section highlights-section">
+        <div class="container text-center">
+            <h1 class="highlights-title fade-up">Why Roxy Zaks Luxe Salon</h1>
+            <p class="about-desc-premium" style="max-width: 800px; margin: 0 auto 40px;">Thousands of clients trust Roxy
+                Zaks Luxe Salon for consistent quality, expert care, and unmatched convenience.</p>
+
+            <div class="highlights-grid"
+                style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <!-- Item 1 -->
+                <div class="highlight-card fade-up">
+                    <div class="h-icon">✨</div>
+                    <h3>Over 10 years of excellence</h3>
+                </div>
+                <!-- Item 2 -->
+                <div class="highlight-card fade-up">
+                    <div class="h-icon">🕒</div>
+                    <h3>Open 24/7 for ultimate convenience</h3>
+                </div>
+                <!-- Item 3 -->
+                <div class="highlight-card fade-up">
+                    <div class="h-icon">💇‍♀️</div>
+                    <h3>Celebrity-level stylists</h3>
+                </div>
+                <!-- Item 4 -->
+                <div class="highlight-card fade-up">
+                    <div class="h-icon">🧴</div>
+                    <h3>Premium quality products</h3>
+                </div>
+                <!-- Item 5 -->
+                <div class="highlight-card fade-up">
+                    <div class="h-icon">💬</div>
+                    <h3>Personalised beauty consultations</h3>
+                </div>
+                <!-- Item 6 -->
+                <div class="highlight-card fade-up">
+                    <div class="h-icon">💎</div>
+                    <h3>Luxury services at affordable prices</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moments of Us Section -->
+    <section class="section moments-section">
+        <div class="container moments-container">
+            <!-- Left Side: Text -->
+            <div class="moments-content fade-up">
+                <h1 class="moments-title">Moments of Us</h1>
+                <p class="moments-desc">Here is all we have for the beautiful transformations with Roxy Zaks.</p>
+                <a href="#booking" class="btn btn-gold">Book Now</a>
+            </div>
+
+            <!-- Right Side: Scrolling Image Grid -->
+            <div class="moments-gallery">
+                <!-- Column 1: Speed Slow -->
+                <div class="marquee-col marquee-up">
+                    <div class="marquee-track">
+                        <img src="assets/images/bride/bride1.webp" alt="Moment 1" loading="lazy">
+                        <img src="assets/images/bride/bride2.webp" alt="Moment 2" loading="lazy">
+                        <img src="assets/images/bride/bride3.webp" alt="Moment 3" loading="lazy">
+                        <img src="assets/images/bride/bride4.webp" alt="Moment 1" loading="lazy">
+                        <img src="assets/images/bride/bride5.webp" alt="Moment 2" loading="lazy">
+                        <img src="assets/images/bride/bride6.webp" alt="Moment 3" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Column 2: Speed Medium, Opposite Direction -->
+                <div class="marquee-col marquee-down">
+                    <div class="marquee-track">
+                        <img src="assets/images/moments/m1.webp" alt="Moment 4" loading="lazy">
+                        <img src="assets/images/moments/m2.webp" alt="Moment 5" loading="lazy">
+                        <img src="assets/images/moments/m3.webp" alt="Moment 6" loading="lazy">
+
+                    </div>
+                </div>
+
+                <!-- Column 3: Speed Slow -->
+                <div class="marquee-col marquee-up">
+                    <div class="marquee-track">
+                        <img src="assets/images/moments/m4.webp" alt="Moment 7" loading="lazy">
+                        <img src="assets/images/moments/m5.webp" alt="Moment 8" loading="lazy">
+                        <img src="assets/images/moments/m6.webp" alt="Moment 9" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section testimonials-section">
+        <div class="container text-center">
+            <h1 class="fade-up">Client <span class="text-gold">Love</span></h1>
+            <p class="section-desc fade-up">Hear from our cherished clients about their Roxy Zaks experience.</p>
+
+            <div class="testimonials-slider-container">
+                <button class="slider-btn prev-btn" aria-label="Previous">←</button>
+
+                <div class="testimonials-track">
+                    <!-- Review 1 -->
+                    <div class="review-card">
+                        <div class="review-img-wrapper">
+                            <img src="assets/images/testimonials/aisha.webp" alt="Aisha R" class="review-avatar"
+                                loading="lazy">
+                        </div>
+                        <div class="review-body">
+                            <span class="quote-icon">“</span>
+                            <p class="review-text">"Absolutely the best salon experience in Calicut. The luxury ambiance
+                                is unmatched."</p>
+                            <span class="quote-icon-end">”</span>
+                            <div class="reviewer">
+                                <h4>Aisha R.</h4>
+                                <span>Regular Client</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="review-card">
+                        <div class="review-img-wrapper">
+                            <img src="assets/images/testimonials/sneha.webp" alt="Sneha M" class="review-avatar"
+                                loading="lazy">
+                        </div>
+                        <div class="review-body">
+                            <span class="quote-icon">“</span>
+                            <p class="review-text">"I walked in for a simple trim and walked out feeling like a movie
+                                star. Top-tier professionals."</p>
+                            <span class="quote-icon-end">”</span>
+                            <div class="reviewer">
+                                <h4>Sneha M.</h4>
+                                <span>Beauty Enthusiast</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="review-card">
+                        <div class="review-img-wrapper">
+                            <img src="assets/images/testimonials/drsuneesh.webp" alt="Dr. Suneesh" class="review-avatar"
+                                loading="lazy">
+                        </div>
+                        <div class="review-body">
+                            <span class="quote-icon">“</span>
+                            <p class="review-text">"Finally, a salon that understands premium service. Open 24/7 is a
+                                lifesaver!"</p>
+                            <span class="quote-icon-end">”</span>
+                            <div class="reviewer">
+                                <h4>Dr. Suneesh</h4>
+                                <span>Dermatologist</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 4 (Duplicate 1) -->
+                    <div class="review-card">
+                        <div class="review-img-wrapper">
+                            <img src="assets/images/testimonials/meera.webp" alt="Meera K." class="review-avatar"
+                                loading="lazy">
+                        </div>
+                        <div class="review-body">
+                            <span class="quote-icon">“</span>
+                            <p class="review-text">"The spa services are world-class. I felt completely rejuvenated.
+                                It's not just a salon, it's a sanctuary."</p>
+                            <span class="quote-icon-end">”</span>
+                            <div class="reviewer">
+                                <h4>Meera K.</h4>
+                                <span>Wellness Lover</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 5 (Duplicate 2) -->
+                    <div class="review-card">
+                        <div class="review-img-wrapper">
+                            <img src="assets/images/testimonials/anjali.webp" alt="Anjali P." class="review-avatar"
+                                loading="lazy">
+                        </div>
+                        <div class="review-body">
+                            <span class="quote-icon">“</span>
+                            <p class="review-text">"My bridal makeup was absolute perfection. They made my big day truly
+                                magical."</p>
+                            <span class="quote-icon-end">”</span>
+                            <div class="reviewer">
+                                <h4>Anjali P.</h4>
+                                <span>Bride</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 6 (Duplicate 3) -->
+                    <div class="review-card">
+                        <div class="review-img-wrapper">
+                            <img src="assets/images/testimonials/rahul.webp" alt="Rahul S." class="review-avatar"
+                                loading="lazy">
+                        </div>
+                        <div class="review-body">
+                            <span class="quote-icon">“</span>
+                            <p class="review-text">"Clean, professional, and incredibly talented stylists. I wouldn't
+                                trust anyone else."</p>
+                            <span class="quote-icon-end">”</span>
+                            <div class="reviewer">
+                                <h4>Rahul S.</h4>
+                                <span>Actor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-btn next-btn" aria-label="Next">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="premium-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand -->
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/images/logo-gold.webp" alt="Roxy Zaks Luxe" class="logo-img"
+                            loading="lazy"></a>
+                    <p class="footer-desc">Experience the pinnacle of hair and beauty luxury. Where artistry meets
+                        relaxation, 24 hours a day.</p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Newsletter (Moved to 3rd col) -->
+                <div class="footer-col" style="grid-column: span 2;">
+                    <h4>Stay Connected</h4>
+                    <!-- <p class="footer-desc">Subscribe for exclusive offers and beauty tips.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Your Email" class="newsletter-input" required>
+                        <div class="form-status"></div>
+                <button type="submit" class="btn-small-gold">Go</button>
+                    </form> -->
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Roxy Zaks Luxe Salon. All Rights Reserved. Inspired by www.roxyzaks.com.</p>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Book Your Experience</h2>
+            <form id="bookingForm"><input type="hidden" name="access_key" value="250f1b30-b153-4b09-a19c-5ad15f23dc48">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service</label>
+                    <select id="service" name="service" class="form-control">
+                        <option value="Hair Cut & Styling">Hair Cut & Styling</option>
+                        <option value="Hair Treatment">Hair Treatment</option>
+                        <option value="Beauty & Makeup">Beauty & Makeup</option>
+                        <option value="Spa & Wellness">Spa & Wellness</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+                <div class="form-status"></div>
+                <button type="submit" class="btn btn-gold btn-submit">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fullscreen Video Modal -->
+    <div id="videoContainer" class="video-modal">
+        <span class="close-video">&times;</span>
+        <div class="video-wrapper">
+            <video id="fullScreenVideo" controls controlsList="nodownload">
+                <source src="./assets/video/ff.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+
+    <!-- WhatsApp Button -->
+    <div class="whatsapp-wrapper">
+        <div class="whatsapp-badge">1500+ Daily Visits</div>
+
+        <!-- Popup Menu -->
+        <div class="whatsapp-popup" id="whatsappPopup">
+            <a href="https://wa.me/919544934422" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                PARAYANCHERI
+            </a>
+            <a href="https://wa.me/919544934457" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                FEROKE
+            </a>
+            <a href="https://wa.me/919544934434" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                KARAPARAMBA
+            </a>
+            <a href="https://wa.me/919544934411" target="_blank" class="whatsapp-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                    class="whatsapp-icon">
+                Other Branches
+            </a>
+        </div>
+
+        <!-- Toggle Button (Void Href just to keep styling, or usage as button) -->
+        <div class="whatsapp-float toggle-whatsapp">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"
+                class="whatsapp-icon">
+            <span class="whatsapp-tooltip">Chat with Roxy Zaks</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
