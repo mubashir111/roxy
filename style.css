@@ -1,29 +1,29 @@
 /* 
    Roxy Zaks Luxe Salon - Luxury Design System 
-   Inspired by kellsalon.com
 */
 
 :root {
   /* Colors - Midnight & Champagne Premium Theme */
   --color-bg-primary: #050505;
   /* Deep Black */
-  --color-bg-secondary: #0f0f0f;
+  --color-bg-secondary: #252525;
   /* Rich Navy Shadow */
   --color-text-primary: #f2f0ea;
   /* Soft Pearl (Off-White) */
   --color-text-secondary: #e6d5b8;
   /* Champagne Tint */
   --color-accent: #c5a059;
-  /* --color-accent: #fb991c; */
-  /* Metallic Champagne Gold */
+  /* Base Gold */
+  --color-accent-gradient: linear-gradient(135deg, #e6d5b8 0%, #c5a059 50%, #a8843e 100%);
+  /* Metallic Gradient */
   --color-accent-light: #e6d5b8;
   /* Champagne */
   --color-dark: #020308;
   /* Obsidian */
   --color-white: #ffffff;
   /* Pure White for highest contrast elements */
-  --color-border: rgba(212, 175, 55, 0.4);
-  /* Stronger Gold Border for contrast */
+  --color-border: rgba(197, 160, 89, 0.3);
+  /* Refined Gold Border */
 
   /* Typography */
   /* --font-heading: 'Playfair Display', serif; */
@@ -35,8 +35,8 @@
 
   /* Spacing */
   --spacing-container: 120px;
-  --spacing-section: 120px;
-  /* Increased for Luxury breathing room */
+  --spacing-section: 150px;
+  /* Increased to 150px for luxury breathing room */
 }
 
 /* Reset & Base */
@@ -163,6 +163,16 @@ a {
   font-size: 0.9rem;
   transition: all 0.3s ease;
   cursor: pointer;
+}
+
+.stretched-link::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  content: "";
 }
 
 .btn:hover {
@@ -483,10 +493,12 @@ header.scrolled {
   line-height: .95;
   /* Tighter line height for stacked look */
   margin-bottom: 25px;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   color: var(--color-accent);
-  /* Champagne Gold */
-  /* color: #c5a059; */
-  /* Enforce gold color from image */
+  /* Fallback */
   /* text-transform: uppercase; */
   letter-spacing: 0px;
 }
@@ -495,7 +507,8 @@ header.scrolled {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 300;
-  color: var(--color-accent);
+  color: var(--color-text-primary);
+  /* Off-white for better contrast */
   letter-spacing: 4px;
   /* Increased from 3px for more elegance */
   line-height: 1.6;
@@ -748,13 +761,17 @@ header.scrolled {
 }
 
 .services-title {
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   color: var(--color-accent);
-  /* Use Gold for Title */
+  /* Fallback */
   margin-bottom: 20px;
 }
 
 .services-section p {
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   max-width: 800px;
   margin: 0 auto 40px;
 }
@@ -799,10 +816,9 @@ header.scrolled {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: sepia(0.15) saturate(0.85) brightness(0.9);
   /* Prevent ghost image dragging */
-  -webkit-user-drag: none;
-  user-drag: none;
   pointer-events: none;
 }
 
@@ -855,17 +871,15 @@ header.scrolled {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
+  filter: sepia(0.15) saturate(0.85) brightness(0.9);
   transition: filter 0.5s ease, transform 0.5s ease;
   /* Prevent ghost image dragging */
-  -webkit-user-drag: none;
-  user-drag: none;
   pointer-events: none;
   /* Optional: ensures mouse events pass through to card for dragging */
 }
 
 .service-card-modern:hover img {
-  filter: grayscale(0%);
+  filter: sepia(0) saturate(1) brightness(1);
   transform: scale(1.05);
 }
 
@@ -904,7 +918,7 @@ header.scrolled {
   background-color: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.4);
-  color: var(--color-bg-secondary);
+  /* color: var(--color-bg-secondary); */
   padding: 12px 30px;
   border-radius: 50px;
   font-family: var(--font-heading);
@@ -922,10 +936,7 @@ header.scrolled {
   border-color: var(--color-accent);
 }
 
-.service-card-modern:hover .pill-btn {
-  background-color: var(--color-bg-secondary);
-  color: var(--color-text-primary);
-}
+
 
 /* Premium About Us Section */
 .about-section {
@@ -974,17 +985,17 @@ header.scrolled {
   font-size: 3.5rem;
   line-height: 1.2;
   margin-bottom: 30px;
-  background: linear-gradient(135deg, #fff 0%, #eaddcf 100%);
+  background: var(--color-accent-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-
 }
 
 .about-desc-premium {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-primary);
+  /* Improved contrast */
   margin-bottom: 40px;
   font-weight: 300;
 }
@@ -1086,6 +1097,10 @@ header.scrolled {
 .about-title {
   font-size: 3rem;
   margin-bottom: 30px;
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .about-description {
@@ -1164,209 +1179,160 @@ header.scrolled {
   text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
-.locations-accordion {
+/* Branches Carousel Premium Redesign */
+.branches-carousel-wrapper {
+  position: relative;
   display: flex;
-  width: 100%;
-  height: 600px;
-  /* Tall enough for impact */
-  gap: 10px;
+  align-items: center;
+  gap: 20px;
   max-width: 1400px;
-  /* Wider to allow stretch */
   margin: 0 auto;
 }
 
-.acc-item {
-  position: relative;
+.branches-carousel {
   flex: 1;
-  /* All items start equal */
-  border-radius: 40px;
   overflow: hidden;
-  cursor: pointer;
-  transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-  isolation: isolate;
-  /* Create new stacking context */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 20px 0;
 }
 
-/* Hover State: The hovered item expands */
-.acc-item:hover {
-  flex: 3;
-  /* Be 3x wider than others */
+.branches-carousel-track {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
 }
 
-/* Background Image */
-.acc-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
+.branch-card {
+  flex: 0 0 calc(33.333% - 20px);
+  min-width: 320px;
+  height: 480px;
+  perspective: 1000px;
+}
+
+.branch-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-secondary);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.branch-card:hover .branch-card-inner {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.branch-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -1;
-  /* filter: brightness(0.6) grayscale(100%); */
-  /* Dark & Grayscale initially */
-  transition: filter 0.6s ease, transform 0.6s ease;
+  transition: transform 0.8s ease, filter 0.8s ease;
+  filter: sepia(0.15) saturate(0.85) brightness(0.9);
 }
 
-.acc-item:hover .acc-bg {
-  filter: brightness(0.8) grayscale(0%);
-  /* Colorize and brighten on hover */
-  transform: scale(1.05);
-  /* Subtle zoom */
+.branch-card:hover .branch-img {
+  transform: scale(1.1);
+  filter: sepia(0) saturate(1) brightness(1);
 }
 
-/* Content Container */
-.acc-content {
+.branch-info {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   padding: 40px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.8) 50%, transparent 100%);
   color: var(--color-white);
-  transform: translateY(0);
-  transition: all 0.5s ease;
-  /* Alignment Fixes */
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  text-align: left;
+  gap: 12px;
 }
 
-/* Header (Always Visible) */
-.acc-header {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 10px;
-  white-space: nowrap;
-  /* Prevent breaking when compressed */
-}
-
-.acc-num {
-  font-size: 1.2rem;
-  font-family: var(--font-heading);
+.branch-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--color-accent);
-  /* Gold number */
-  border: 1px solid var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.branch-info h3 {
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--color-white);
+}
+
+.branch-info p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.btn-branch-visit {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+.branch-card:hover .btn-branch-visit {
+  border-color: var(--color-accent);
+}
+
+/* Carousel Nav Buttons */
+.carousel-nav-btn {
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: all 0.3s ease;
+  z-index: 10;
 }
 
-.acc-header h3 {
-  font-size: 1.8rem;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transform-origin: left;
-  transition: all 0.5s ease;
-
-  /* Hidden by default */
-  opacity: 0;
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
+.carousel-nav-btn:hover {
+  background: var(--color-accent);
+  color: var(--color-bg-primary);
+  border-color: var(--color-accent);
+  transform: scale(1.1);
 }
 
-/* Show on hover or active */
-.acc-item:hover .acc-header h3,
-.acc-item.active .acc-header h3 {
-  opacity: 1;
-  max-width: 300px;
-  /* Animate width revealing */
-  margin-left: 10px;
+@media (max-width: 1024px) {
+  .branch-card {
+    flex: 0 0 calc(50% - 15px);
+  }
 }
 
-/* Content Body (Hidden initially or very standard) */
-.acc-body {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: all 0.5s ease;
-}
-
-.acc-body p {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 20px;
-  line-height: 1.6;
-  max-width: 400px;
-}
-
-/* Expansion Logic */
-.acc-item:hover .acc-body {
-  max-height: 200px;
-  opacity: 1;
-  margin-top: 20px;
-}
-
-.btn-location-visit {
-  display: inline-block;
-  color: var(--color-accent);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 0.9rem;
-  border-bottom: 1px solid var(--color-accent);
-  padding-bottom: 5px;
-}
-
-.btn-location-visit:hover {
-  color: var(--color-white);
-  border-color: var(--color-white);
-}
-
-
-/* Hack for non-hovered items (Mobile Touch) or Default Active State? 
-   Actually, CSS 'hover' works for desktop. 
-   For visuals, maybe make the header Vertical when compressed? 
-*/
-
-/* If compressed, rotate text? Hard to detect 'compressed' without JS or :not(:hover). */
-/* Let's keep it simple: Just squashed text is okay, OR we use writing-mode for compressed? */
-/* A cleaner approach is to hide the title when REALLY small, but flexbox usually handles resizing nicely. 
-   We will rely on the expansion.
-*/
-
-
-/* Responsive Stack for Mobile */
-@media (max-width: 900px) {
-  .locations-accordion {
-    flex-direction: column;
-    height: auto;
+@media (max-width: 768px) {
+  .branches-carousel-wrapper {
+    padding: 0 10px;
   }
 
-  .acc-item {
-    width: 100%;
-    height: 120px;
-    /* Collapsed height */
-    flex: none;
-    /* Disable flex growing logic for height if we want accordion stack */
-    /* OR keep flex growing but in column direction */
+  .branch-card {
+    flex: 0 0 100%;
   }
 
-  /* Vertical Accordion on Mobile */
-  .locations-accordion {
-    height: 600px;
-    flex-direction: column;
-  }
-
-  .acc-item {
-    width: 100%;
-    flex: 1;
-  }
-
-  .acc-item:hover {
-    flex: 3;
-  }
-
-  .acc-header h3 {
-    font-size: 1.5rem;
+  .carousel-nav-btn {
+    display: none;
   }
 }
 
@@ -1409,13 +1375,15 @@ header.scrolled {
 .highlights-title {
   font-size: 3.5rem;
   margin-bottom: 80px;
-  color: var(--color-accent);
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   /* Gold Title */
   text-transform: uppercase;
   letter-spacing: 2px;
   position: relative;
   z-index: 1;
-  text-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
 }
 
 .highlights-grid {
@@ -1461,7 +1429,7 @@ header.scrolled {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), #e7b00b);
   border: 1px solid rgba(212, 175, 55, 0.3);
   color: var(--color-accent);
   transition: all 0.4s ease;
@@ -1523,6 +1491,7 @@ header.scrolled {
   margin-bottom: 40px;
 }
 
+/* Moments of Us Scrolling Gallery */
 .moments-gallery {
   flex: 1.5;
   display: flex;
@@ -1531,7 +1500,6 @@ header.scrolled {
   overflow: hidden;
   position: relative;
   mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
-  /* Fade edges */
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
 }
 
@@ -1572,8 +1540,6 @@ header.scrolled {
   100% {
     transform: translateY(-50%);
   }
-
-  /* Assumes track is duplicated 2x height */
 }
 
 @keyframes scrollDown {
@@ -1594,6 +1560,7 @@ header.scrolled {
 
   .moments-content {
     max-width: 100%;
+    margin-bottom: 40px;
   }
 
   .moments-gallery {
@@ -2285,7 +2252,115 @@ footer {
   }
 }
 
-/* Ultra-Premium Vogue Footer */
+/* --- Master Stylists Section --- */
+.team-section {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.stylist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.stylist-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.stylist-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--color-accent);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.stylist-image-holder {
+  width: 100%;
+  aspect-ratio: 1/1.2;
+  overflow: hidden;
+  position: relative;
+}
+
+.stylist-image-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+  filter: grayscale(20%);
+}
+
+.stylist-card:hover .stylist-image-holder img {
+  transform: scale(1.1);
+  filter: grayscale(0%);
+}
+
+.stylist-info {
+  padding: 25px 20px;
+  text-align: center;
+  background: linear-gradient(to top, #000 0%, transparent 100%);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.4s ease;
+}
+
+.stylist-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stylist-role {
+  font-size: 0.9rem;
+  color: #fff;
+  opacity: 0.8;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.stylist-expertise {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 10px;
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.stylist-card:hover .stylist-expertise {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1100px) {
+  .stylist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stylist-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+}
+
+/* Premium Vogue Footer */
 .premium-footer {
   background-color: #000000;
   /* Deepest Black */
@@ -2984,11 +3059,13 @@ button:hover,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: sepia(0.15) saturate(0.85) brightness(0.9);
 }
 
 .gallery-item:hover img {
   transform: scale(1.05);
+  filter: sepia(0) saturate(1) brightness(1);
 }
 
 .section-desc {

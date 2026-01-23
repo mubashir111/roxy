@@ -279,8 +279,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modal) {
         bookBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                modal.style.display = 'flex'; // Use flex to ensure centering
+                // Only prevent default and open modal if the link is specifically for booking
+                const href = btn.getAttribute('href');
+                if (href === '#booking') {
+                    e.preventDefault();
+                    modal.style.display = 'flex';
+                }
+                // Otherwise, let the natural navigation happen
             });
         });
 
@@ -658,6 +663,35 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!whatsappPopup.contains(e.target) && !whatsappFloat.contains(e.target)) {
                 whatsappPopup.classList.remove('active');
             }
+        });
+    }
+
+    // --- Branches Carousel Logic ---
+    const branchCarousel = document.querySelector('.branches-carousel');
+    const branchTrack = document.querySelector('.branches-carousel-track');
+    const prevBranchBtn = document.querySelector('.prev-branch');
+    const nextBranchBtn = document.querySelector('.next-branch');
+
+    if (branchCarousel && branchTrack && prevBranchBtn && nextBranchBtn) {
+        let scrollAmount = 0;
+        const card = branchTrack.querySelector('.branch-card');
+        const cardWidth = card ? card.offsetWidth + 30 : 350; // width + gap
+
+        nextBranchBtn.addEventListener('click', () => {
+            const maxScroll = branchTrack.scrollWidth - branchCarousel.offsetWidth;
+            scrollAmount = Math.min(scrollAmount + cardWidth, maxScroll);
+            branchTrack.style.transform = `translateX(-${scrollAmount}px)`;
+        });
+
+        prevBranchBtn.addEventListener('click', () => {
+            scrollAmount = Math.max(scrollAmount - cardWidth, 0);
+            branchTrack.style.transform = `translateX(-${scrollAmount}px)`;
+        });
+
+        // Resize handler to reset if needed
+        window.addEventListener('resize', () => {
+            scrollAmount = 0;
+            branchTrack.style.transform = `translateX(0)`;
         });
     }
 

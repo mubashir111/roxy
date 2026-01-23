@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Signature Services - Roxy Zaks Luxe</title>
     <meta name="description"
-        content="Explore our complete range of premium hair, beauty, grooming, spa, and wellness services.">
+        content="Explore our complete range of premium hair, beauty, grooming, hair spa, and wellness services.">
 
     <!-- Favicon -->
     <link rel="shortcut icon" href="assets/images/logo-full.png" type="image/png">
@@ -24,15 +24,7 @@
     <link rel="stylesheet" href="style.css">
     <style>
         /* Deep Maroon Theme Variables & Overrides */
-        :root {
-            --color-bg-primary: #2d0a0a;
-            /* Deep Maroon */
-            --color-bg-secondary: #3d0d0d;
-            --color-accent: #D4AF37;
-            /* Gold */
-            --color-text-primary: #ffffff;
-            --color-text-secondary: #e0e0e0;
-        }
+
 
         body {
             background-color: var(--color-bg-primary);
@@ -75,16 +67,13 @@
         .service-card {
             display: flex;
             align-items: stretch;
-            /* Ensure full height stretch */
-            background: rgba(45, 10, 10, 0.85);
-            /* Semi-transparent maroon */
+            background: rgba(30, 30, 30, 0.9);
             border: 1px solid var(--color-accent);
             border-radius: 20px;
             overflow: hidden;
             margin-bottom: 50px;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
             height: 400px;
-            /* Fixed height for premium consistency */
         }
 
         .service-card:nth-child(even) {
@@ -132,14 +121,14 @@
             /* Ultra smooth premium transition */
             transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
             transform-origin: center center;
-            filter: brightness(0.95);
+            filter: sepia(0.15) saturate(0.85) brightness(0.9);
             /* Slight dim for mood */
         }
 
         .service-card:hover .service-card-image img {
             transform: scale(1.08);
             /* Smoother, less aggressive zoom */
-            filter: brightness(1.1);
+            filter: sepia(0) saturate(1) brightness(1);
             /* Brighten on hover for focus */
         }
 
@@ -218,7 +207,8 @@
     <section class="services-hero fade-up">
         <div class="container">
             <h1 class="">EXPERIENCE OUR <br>SIGNATURE SERVICES</h1>
-            <p>We offer a complete range of hair, beauty, grooming, spa, and wellness services under one roof for every
+            <p>We offer a complete range of hair, beauty, grooming, hair spa, and wellness services under one roof for
+                every
                 age, gender, and occasion.</p>
         </div>
     </section>
@@ -233,7 +223,7 @@
                     <h3>HAIR CARE & STYLING</h3>
                     <p>Our expert stylists deliver precision haircuts, professional styling, and custom colour solutions
                         that suit your face shape, personality, and lifestyle.</p>
-                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                    <a href="hair-care.html" class="pill-btn">LEARN MORE & BOOK</a>
                 </div>
                 <div class="service-card-image">
                     <img src="assets/images/services/se2.webp" alt="Hair Care" loading="lazy">
@@ -246,7 +236,7 @@
                     <h3>HAIR TREATMENTS</h3>
                     <p>Revive and repair your hair with advanced treatments designed to restore strength, shine, and
                         manageability.</p>
-                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                    <a href="hair-treatments.html" class="pill-btn">LEARN MORE & BOOK</a>
                 </div>
                 <div class="service-card-image">
                     <img src="assets/images/services/se.webp" alt="Hair Care" loading="lazy">
@@ -260,23 +250,23 @@
                     <h3>BEAUTY & MAKEUP</h3>
                     <p>Enhance your natural beauty with professional makeup and skincare services tailored for every
                         occasion.</p>
-                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                    <a href="beauty-makeup.html" class="pill-btn">LEARN MORE & BOOK</a>
                 </div>
                 <div class="service-card-image">
                     <img src="assets/images/services/se3.webp" alt="Beauty & Makeup" loading="lazy">
                 </div>
             </div>
 
-            <!-- Card 4: Spa & Wellness -->
+            <!-- Card 4: Hair Spa & Wellness -->
             <div class="service-card fade-up">
                 <div class="service-card-content">
-                    <h3>SPA & WELLNESS</h3>
-                    <p>Relax and recharge with our therapeutic spa services designed to relieve stress and rejuvenate
-                        your body and mind.</p>
-                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                    <h3>HAIR SPA & WELLNESS</h3>
+                    <p>Relax and recharge with our luxurious hair spa services designed to deeply nourish your hair and
+                        rejuvenate your scalp.</p>
+                    <a href="spa-wellness.html" class="pill-btn">LEARN MORE & BOOK</a>
                 </div>
                 <div class="service-card-image">
-                    <img src="assets/images/services/se4.webp" alt="Spa & Wellness" loading="lazy">
+                    <img src="assets/images/services/se4.webp" alt="Hair Spa & Wellness" loading="lazy">
                 </div>
             </div>
 
@@ -286,14 +276,25 @@
                     <h3>GROOMING SERVICES</h3>
                     <p>Our exceptional grooming services focus on clean, confident, and modern looks for the modern
                         gentleman.</p>
-                    <a href="#booking" class="pill-btn">BOOK NOW</a>
+                    <a href="grooming-services.html" class="pill-btn">LEARN MORE & BOOK</a>
                 </div>
                 <div class="service-card-image">
-                    <img src="assets/images/bride/s1.webp" alt="Grooming Services" loading="lazy">
+                    <img src="assets/images/services/grooming-servuce.webp" alt="Grooming Services" loading="lazy">
                 </div>
             </div>
 
-        </div>
+            <!-- Card 6: Nail Art & Care -->
+            <div class="service-card fade-up">
+                <div class="service-card-content">
+                    <h3>NAIL ART & CARE</h3>
+                    <p>Express your style with creative nail art, luxury extensions, and pampering manicures at Roxy
+                        Zaks.</p>
+                    <a href="nail-art.html" class="pill-btn">LEARN MORE & BOOK</a>
+                </div>
+                <div class="service-card-image">
+                    <img src="assets/images/services/nail.webp" alt="Nail Art" loading="lazy">
+                </div>
+            </div>
     </section>
 
     <!-- Premium Footer -->
@@ -356,12 +357,27 @@
                     <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your Number" required>
                 </div>
                 <div class="form-group">
+                    <label for="branch">Select Branch</label>
+                    <select id="branch" name="branch" class="form-control" required>
+                        <option value="" disabled selected>Select a branch</option>
+                        <option value="Mavoor Road (Head Office)">Mavoor Road (Head Office)</option>
+                        <option value="Pantheerankave">Pantheerankave</option>
+                        <option value="Feroke - Chungam">Feroke - Chungam</option>
+                        <option value="Arakkinar">Arakkinar</option>
+                        <option value="Kinasseri">Kinasseri</option>
+                        <option value="Azhichavattam">Azhichavattam</option>
+                        <option value="Karaparamba">Karaparamba</option>
+                        <option value="Narikkuni">Narikkuni</option>
+                        <option value="Other / Nearest Branch">Other / Nearest Branch</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label for="service">Service</label>
                     <select id="service" name="service" class="form-control">
                         <option value="Hair Cut & Styling">Hair Cut & Styling</option>
                         <option value="Hair Treatment">Hair Treatment</option>
                         <option value="Beauty & Makeup">Beauty & Makeup</option>
-                        <option value="Spa & Wellness">Spa & Wellness</option>
+                        <option value="Hair Hair Spa & Wellness">Hair Hair Spa & Wellness</option>
                         <option value="Other">Other</option>
                     </select>
                 </div>
