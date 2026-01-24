@@ -565,14 +565,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Global Hover Interaction using Event Delegation
         document.addEventListener('mouseover', (e) => {
-            const target = e.target.closest('a, button, .service-card-modern, .video-frame, .branch-card, .toggle-whatsapp');
+            const target = e.target.closest('a, button, .bento-content, .service-card-content, .video-frame, .branch-card, .toggle-whatsapp');
             if (target) {
                 cursor.classList.add('active');
             }
         });
 
         document.addEventListener('mouseout', (e) => {
-            const target = e.target.closest('a, button, .service-card-modern, .video-frame, .branch-card, .toggle-whatsapp');
+            const target = e.target.closest('a, button, .bento-content, .service-card-content, .video-frame, .branch-card, .toggle-whatsapp');
             if (target) {
                 // Check if we are actually leaving the interactive element
                 const related = e.relatedTarget;
