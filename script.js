@@ -534,14 +534,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- Custom Cursor Interaction (Optimized) ---
+    // --- Global Custom Magnetic Cursor ---
     const cursor = document.querySelector('.cursor-dot');
-    const customClickCursor = document.querySelector('.custom-cursor');
-    const heroTextContainer = document.querySelector('.hero-text');
-
-    // Other targets for simple scale effect
-    const simpleHoverTargets = document.querySelectorAll('a, button, .video-frame, .hero-subtitle, .brand-logo');
-    const signatureCards = document.querySelectorAll('.service-card-modern');
 
     if (cursor) {
         let mouseX = 0;
@@ -549,63 +543,44 @@ document.addEventListener('DOMContentLoaded', () => {
         let cursorX = 0;
         let cursorY = 0;
 
-        let activeSpotlightRect = null;
-
-        // Consolidated Global Mouse Move Listener
+        // Position tracking
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-
-            // Update custom click cursor position immediately
-            if (customClickCursor) {
-                customClickCursor.style.left = `${mouseX}px`;
-                customClickCursor.style.top = `${mouseY}px`;
-            }
         });
 
+        // Animation Loop (lerp)
         const animateCursor = () => {
-            // Linear interpolation for smooth trailing effect
-            const speed = 0.2;
+            const lerpFactor = 0.15; // Smoothness factor
 
-            cursorX += (mouseX - cursorX) * speed;
-            cursorY += (mouseY - cursorY) * speed;
+            cursorX += (mouseX - cursorX) * lerpFactor;
+            cursorY += (mouseY - cursorY) * lerpFactor;
 
-            // Use translate3d for hardware acceleration
-            cursor.style.transform = `translate3d(${cursorX - 7.5}px, ${cursorY - 7.5}px, 0)`;
+            // Apply transformation
+            cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
 
             requestAnimationFrame(animateCursor);
         };
-
         animateCursor();
 
-        // Simple Hover Effects
-        simpleHoverTargets.forEach(el => {
-            el.addEventListener('mouseenter', () => {
+        // Global Hover Interaction using Event Delegation
+        document.addEventListener('mouseover', (e) => {
+            const target = e.target.closest('a, button, .service-card-modern, .video-frame, .branch-card, .toggle-whatsapp');
+            if (target) {
                 cursor.classList.add('active');
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.classList.remove('active');
-            });
+            }
         });
 
-        // Signature Cards Special Cursor (Event Delegation)
-        const servicesTrack = document.querySelector('.services-track');
-        if (servicesTrack) {
-            servicesTrack.addEventListener('mouseover', (e) => {
-                const card = e.target.closest('.service-card-modern');
-                if (card) {
-                    if (customClickCursor) customClickCursor.classList.add('active');
-                    cursor.style.opacity = '0'; // Hide small dot
+        document.addEventListener('mouseout', (e) => {
+            const target = e.target.closest('a, button, .service-card-modern, .video-frame, .branch-card, .toggle-whatsapp');
+            if (target) {
+                // Check if we are actually leaving the interactive element
+                const related = e.relatedTarget;
+                if (!related || !target.contains(related)) {
+                    cursor.classList.remove('active');
                 }
-            });
-            servicesTrack.addEventListener('mouseout', (e) => {
-                const card = e.target.closest('.service-card-modern');
-                if (card) {
-                    if (customClickCursor) customClickCursor.classList.remove('active');
-                    cursor.style.opacity = '1'; // Show small dot
-                }
-            });
-        }
+            }
+        });
     }
 
     // --- Gallery View More Logic (Limit to 3) ---
@@ -705,4 +680,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Global Smooth Momentum Scrolling (Lenis) ---
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smoothHover: true,
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 2,
+        infinite: false,
+    });
+
+    // Integration with RAF
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Coordination with existing events
+    lenis.on('scroll', () => {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // Handle Modal Scroll Lock
+    // bookBtns, closeBtn, and modal are already defined above
+
+    bookBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const href = btn.getAttribute('href');
+            if (href === '#booking') {
+                lenis.stop();
+            }
+        });
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            lenis.start();
+        });
+    }
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            lenis.start();
+        }
+    });
 });

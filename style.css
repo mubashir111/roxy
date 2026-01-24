@@ -2,6 +2,27 @@
    Roxy Zaks Luxe Salon - Luxury Design System 
 */
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
 :root {
   /* Colors - Midnight & Champagne Premium Theme */
   --color-bg-primary: #050505;
@@ -27,11 +48,13 @@
 
   /* Typography */
   /* --font-heading: 'Playfair Display', serif; */
-  --font-heading: "Lexend", sans-serif;
+  --font-heading: "Lexend",
+    sans-serif;
 
   /* Premium Font */
   /* --font-body: 'Inter', sans-serif; */
-  --font-body: "Lexend", sans-serif;
+  --font-body: "Lexend",
+    sans-serif;
 
   /* Spacing */
   --spacing-container: 120px;
@@ -806,7 +829,7 @@ header.scrolled {
 }
 
 .service-card-modern:hover {
-  transform: translateY(-15px) scale(1.03);
+  /* transform: translateY(-15px) scale(1.03); */
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
 }
 
@@ -2739,36 +2762,45 @@ textarea {
   position: fixed;
   top: 0;
   left: 0;
-  width: 15px;
-  height: 15px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-accent);
   border-radius: 50%;
-  background-color: #D4AF37;
-  /* Gold Cursor */
-  border: 1px solid rgba(255, 255, 255, 0.5);
   pointer-events: none;
-  z-index: 9999;
-  /* transform: translate(-50%, -50%); REMOVED: Handled by JS now */
-  will-change: transform, width, height;
-  transition: width 0.3s ease, height 0.3s ease, opacity 0.2s ease, background-color 0.2s;
-  /* mix-blend-mode: difference; - Removed for performance over video */
-  /* Optional: ensures visibility on light/dark */
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  will-change: transform, width, height, background-color;
+  transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    height 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.cursor-dot.hidden {
-  opacity: 0;
-}
-
-/* Hover scales for non-spotlight interactive elements */
 .cursor-dot.active {
-  width: 80px;
-  height: 80px;
-  background-color: rgba(212, 175, 55, 0.3);
-  /* Semi-transparent Gold */
-  border: 1px solid #D4AF37;
+  width: 70px;
+  height: 70px;
+  background-color: #ffffff;
+  border: none;
+}
+
+.cursor-dot::after {
+  content: 'CLICK';
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  color: #000;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.cursor-dot.active::after {
   opacity: 1;
-  z-index: 9999;
-  backdrop-filter: blur(2px);
-  /* Glassy effect */
+  transform: scale(1);
 }
 
 /* Ensure text turns white on hover to match cursor aesthetic */
@@ -3444,7 +3476,7 @@ button:hover,
 }
 
 .bento-content::after {
-  content: 'EXPLORE EXPERIENCE \2192';
+  content: 'EXPLORE SERVICE \2192';
   display: block;
   font-family: var(--font-body);
   font-size: 0.75rem;
