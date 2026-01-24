@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="style.css?v=1.0.3">
+    <link rel="stylesheet" href="style.css?v=1.0.4">
     <link rel="stylesheet" href="stats.css?v=1.0.2">
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 </head>
@@ -523,13 +523,12 @@
                 </div>
 
                 <!-- Branches Accordion (Full Width) -->
-                <h3
+                <h3 id="locations"
                     style="color: var(--color-accent); margin-bottom: 40px; font-family: var(--font-heading); font-size: 2.5rem;">
                     OUR BRANCHES</h3>
 
                 <!-- Branches Carousel Section -->
                 <div class="branches-carousel-wrapper fade-up">
-                    <button class="carousel-nav-btn prev-branch" aria-label="Previous">←</button>
 
                     <div class="branches-carousel">
                         <div class="branches-carousel-track">
@@ -638,281 +637,289 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Centered Controls -->
+                        <div class="carousel-controls">
+                            <button class="carousel-nav-btn prev-branch" aria-label="Previous">←</button>
+                            <button class="carousel-nav-btn next-branch" aria-label="Next">→</button>
+                        </div>
                     </div>
-
-                    <button class="carousel-nav-btn next-branch" aria-label="Next">→</button>
                 </div>
+
+                <p
+                    style="margin-top: 60px; font-family: var(--font-heading); color: var(--color-accent); font-size: 1.5rem; letter-spacing: 2px;">
+                    Luxury beauty experiences, now closer to you.</p>
+
             </div>
-
-            <p
-                style="margin-top: 60px; font-family: var(--font-heading); color: var(--color-accent); font-size: 1.5rem; letter-spacing: 2px;">
-                Luxury beauty experiences, now closer to you.</p>
-
-    </div>
-    </section>
+        </section>
 
 
-    <!-- Highlights/Why Us Section -->
-    <section class="section highlights-section">
-        <div class="container text-center">
-            <h2 class="highlights-title fade-up">Why Roxy Zaks Luxe Salon</h2>
-            <p class="about-desc-premium" style="max-width: 800px; margin: 0 auto 40px;">Thousands of clients trust Roxy
-                Zaks Luxe Salon for consistent quality, expert care, and unmatched convenience.</p>
+        <!-- Highlights/Why Us Section -->
+        <section class="section highlights-section">
+            <div class="container text-center">
+                <h2 class="highlights-title fade-up">Why Roxy Zaks Luxe Salon</h2>
+                <p class="about-desc-premium" style="max-width: 800px; margin: 0 auto 40px;">Thousands of clients trust
+                    Roxy
+                    Zaks Luxe Salon for consistent quality, expert care, and unmatched convenience.</p>
 
-            <div class="highlights-grid"
-                style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
-                <!-- Item 1 -->
-                <div class="highlight-card fade-up">
-                    <div class="h-icon"><img width="50" src="assets/images/icon/excellence.png"
-                            alt="Roxy Zaks 10 years of excellence icon"></div>
-                    <h3>Over 10 years of excellence</h3>
-                </div>
-                <!-- Item 2 -->
-                <div class="highlight-card fade-up">
-                    <div class="h-icon"><img width="50" src="assets/images/icon/24-hours.png" alt="Roxy Zaks Open 24/7">
+                <div class="highlights-grid"
+                    style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <!-- Item 1 -->
+                    <div class="highlight-card fade-up">
+                        <div class="h-icon"><img width="50" src="assets/images/icon/excellence.png"
+                                alt="Roxy Zaks 10 years of excellence icon"></div>
+                        <h3>Over 10 years of excellence</h3>
                     </div>
-                    <h3>Open 24/7 for ultimate convenience</h3>
-                </div>
-                <!-- Item 3 -->
-                <div class="highlight-card fade-up">
-                    <div class="h-icon"><img width="50" src="assets/images/icon/hairdresser.png"
-                            alt="Roxy Zaks Open 24/7 elebrity-level stylists"></div>
-                    <h3>Celebrity-level stylists</h3>
-                </div>
-                <!-- Item 4 -->
-                <div class="highlight-card fade-up">
-                    <div class="h-icon"><img width="50" src="assets/images/icon/order.png"
-                            alt="Roxy Zaks Premium quality products"></div>
-                    <h3>Premium quality products</h3>
-                </div>
-                <!-- Item 5 -->
-                <div class="highlight-card fade-up">
-                    <div class="h-icon"><img width="50" src="assets/images/icon/cut.png"
-                            alt="Roxy Zaks Personalised beauty consultations"></div>
-                    <h3>Personalised beauty consultations</h3>
-                </div>
-                <!-- Item 6 -->
-                <div class="highlight-card fade-up">
-                    <div class="h-icon"><img width="50" src="assets/images/icon/luxury-shop.png"
-                            alt="Roxy Zaks Luxury services at affordable prices"></div>
-                    <h3>Luxury services at affordable prices</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Moments of Us Section -->
-    <section class="section moments-section">
-        <div class="container moments-container">
-            <!-- Left Side: Text -->
-            <div class="moments-content fade-up">
-                <h2 class="moments-title">Moments of Us</h2>
-                <p class="moments-desc">Here is all we have for the beautiful transformations with Roxy Zaks.</p>
-                <a href="#booking" class="btn btn-gold">Book Now</a>
-            </div>
-
-            <!-- Right Side: Scrolling Image Grid -->
-            <div class="moments-gallery">
-                <!-- Column 1: Speed Slow -->
-                <div class="marquee-col marquee-up">
-                    <div class="marquee-track">
-                        <img src="assets/images/bride/bride1.webp" alt="Bridal Transformation 1" loading="lazy">
-                        <img src="assets/images/bride/bride2.webp" alt="Bridal Transformation 2" loading="lazy">
-                        <img src="assets/images/bride/bride3.webp" alt="Bridal Transformation 3" loading="lazy">
-                        <img src="assets/images/bride/bride4.webp" alt="Bridal Transformation 4" loading="lazy">
-                        <img src="assets/images/bride/bride5.webp" alt="Bridal Transformation 5" loading="lazy">
-                        <img src="assets/images/bride/bride6.webp" alt="Bridal Transformation 6" loading="lazy">
+                    <!-- Item 2 -->
+                    <div class="highlight-card fade-up">
+                        <div class="h-icon"><img width="50" src="assets/images/icon/24-hours.png"
+                                alt="Roxy Zaks Open 24/7">
+                        </div>
+                        <h3>Open 24/7 for ultimate convenience</h3>
                     </div>
-                </div>
-
-                <!-- Column 2: Speed Medium, Opposite Direction -->
-                <div class="marquee-col marquee-down">
-                    <div class="marquee-track">
-                        <img src="assets/images/moments/m1.webp" alt="Moment 4" loading="lazy">
-                        <img src="assets/images/moments/m2.webp" alt="Moment 5" loading="lazy">
-                        <img src="assets/images/moments/m3.webp" alt="Moment 6" loading="lazy">
-
+                    <!-- Item 3 -->
+                    <div class="highlight-card fade-up">
+                        <div class="h-icon"><img width="50" src="assets/images/icon/hairdresser.png"
+                                alt="Roxy Zaks Open 24/7 elebrity-level stylists"></div>
+                        <h3>Celebrity-level stylists</h3>
                     </div>
-                </div>
-
-                <!-- Column 3: Speed Slow -->
-                <div class="marquee-col marquee-up">
-                    <div class="marquee-track">
-                        <img src="assets/images/moments/m4.webp" alt="Moment 7" loading="lazy">
-                        <img src="assets/images/moments/m5.webp" alt="Moment 8" loading="lazy">
-                        <img src="assets/images/moments/m6.webp" alt="Moment 9" loading="lazy">
+                    <!-- Item 4 -->
+                    <div class="highlight-card fade-up">
+                        <div class="h-icon"><img width="50" src="assets/images/icon/order.png"
+                                alt="Roxy Zaks Premium quality products"></div>
+                        <h3>Premium quality products</h3>
+                    </div>
+                    <!-- Item 5 -->
+                    <div class="highlight-card fade-up">
+                        <div class="h-icon"><img width="50" src="assets/images/icon/cut.png"
+                                alt="Roxy Zaks Personalised beauty consultations"></div>
+                        <h3>Personalised beauty consultations</h3>
+                    </div>
+                    <!-- Item 6 -->
+                    <div class="highlight-card fade-up">
+                        <div class="h-icon"><img width="50" src="assets/images/icon/luxury-shop.png"
+                                alt="Roxy Zaks Luxury services at affordable prices"></div>
+                        <h3>Luxury services at affordable prices</h3>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="section testimonials-section">
-        <div class="container text-center">
-            <h2 class="fade-up">Client <span class="text-gold">Love</span></h2>
-            <p class="section-desc fade-up">Hear from our cherished clients about their Roxy Zaks experience.</p>
+        <!-- Moments of Us Section -->
+        <section class="section moments-section">
+            <div class="container moments-container">
+                <!-- Left Side: Text -->
+                <div class="moments-content fade-up">
+                    <h2 class="moments-title">Moments of Us</h2>
+                    <p class="moments-desc">Here is all we have for the beautiful transformations with Roxy Zaks.</p>
+                    <a href="#booking" class="btn btn-gold">Book Now</a>
+                </div>
 
-            <div class="testimonials-slider-container">
-                <button class="slider-btn prev-btn" aria-label="Previous">←</button>
-
-                <div class="testimonials-track">
-                    <!-- Review 1 -->
-                    <div class="review-card">
-                        <div class="review-img-wrapper">
-                            <img src="assets/images/testimonials/aisha.webp" alt="Aisha R" class="review-avatar"
-                                loading="lazy">
-                        </div>
-                        <div class="review-body">
-                            <span class="quote-icon">“</span>
-                            <p class="review-text">"The Balayage work here is phenomenal. My stylist spent time
-                                understanding exactly the tone I wanted, and the result is the most natural sun-kissed
-                                hair."</p>
-                            <span class="quote-icon-end">”</span>
-                            <div class="reviewer">
-                                <h4>Aisha R.</h4>
-                                <span>Regular Client</span>
-                            </div>
+                <!-- Right Side: Scrolling Image Grid -->
+                <div class="moments-gallery">
+                    <!-- Column 1: Speed Slow -->
+                    <div class="marquee-col marquee-up">
+                        <div class="marquee-track">
+                            <img src="assets/images/bride/bride1.webp" alt="Bridal Transformation 1" loading="lazy">
+                            <img src="assets/images/bride/bride2.webp" alt="Bridal Transformation 2" loading="lazy">
+                            <img src="assets/images/bride/bride3.webp" alt="Bridal Transformation 3" loading="lazy">
+                            <img src="assets/images/bride/bride4.webp" alt="Bridal Transformation 4" loading="lazy">
+                            <img src="assets/images/bride/bride5.webp" alt="Bridal Transformation 5" loading="lazy">
+                            <img src="assets/images/bride/bride6.webp" alt="Bridal Transformation 6" loading="lazy">
                         </div>
                     </div>
 
-                    <!-- Review 2 -->
-                    <div class="review-card">
-                        <div class="review-img-wrapper">
-                            <img src="assets/images/testimonials/sneha.webp" alt="Sneha M" class="review-avatar"
-                                loading="lazy">
-                        </div>
-                        <div class="review-body">
-                            <span class="quote-icon">“</span>
-                            <p class="review-text">"Had a Keratin treatment with Stylist Anas. The way he restored my
-                                heat-damaged hair is magic. The 24/7 service is perfect for my schedule!"</p>
-                            <span class="quote-icon-end">”</span>
-                            <div class="reviewer">
-                                <h4>Sneha M.</h4>
-                                <span>Beauty Enthusiast</span>
-                            </div>
+                    <!-- Column 2: Speed Medium, Opposite Direction -->
+                    <div class="marquee-col marquee-down">
+                        <div class="marquee-track">
+                            <img src="assets/images/moments/m1.webp" alt="Moment 4" loading="lazy">
+                            <img src="assets/images/moments/m2.webp" alt="Moment 5" loading="lazy">
+                            <img src="assets/images/moments/m3.webp" alt="Moment 6" loading="lazy">
+
                         </div>
                     </div>
 
-                    <!-- Review 3 -->
-                    <div class="review-card">
-                        <div class="review-img-wrapper">
-                            <img src="assets/images/testimonials/drsuneesh.webp" alt="Dr. Suneesh" class="review-avatar"
-                                loading="lazy">
-                        </div>
-                        <div class="review-body">
-                            <span class="quote-icon">“</span>
-                            <p class="review-text">"Their HydraFacial treatment using premium products left my skin
-                                glowing. As a doctor, I'm impressed with their immaculate hygiene standards."</p>
-                            <span class="quote-icon-end">”</span>
-                            <div class="reviewer">
-                                <h4>Dr. Suneesh</h4>
-                                <span>Dermatologist</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 4 (Duplicate 1) -->
-                    <div class="review-card">
-                        <div class="review-img-wrapper">
-                            <img src="assets/images/testimonials/meera.webp" alt="Meera K." class="review-avatar"
-                                loading="lazy">
-                        </div>
-                        <div class="review-body">
-                            <span class="quote-icon">“</span>
-                            <p class="review-text">"The Deep Tissue Massage here is more than just a spa service; it's a
-                                healing experience. The ambiance shifts you into immediate relaxation."</p>
-                            <span class="quote-icon-end">”</span>
-                            <div class="reviewer">
-                                <h4>Meera K.</h4>
-                                <span>Wellness Lover</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 5 (Duplicate 2) -->
-                    <div class="review-card">
-                        <div class="review-img-wrapper">
-                            <img src="assets/images/testimonials/anjali.webp" alt="Anjali P." class="review-avatar"
-                                loading="lazy">
-                        </div>
-                        <div class="review-body">
-                            <span class="quote-icon">“</span>
-                            <p class="review-text">"My bridal makeup was absolute perfection. They balanced the
-                                traditional look with a modern dewy finish that lasted the entire day."</p>
-                            <span class="quote-icon-end">”</span>
-                            <div class="reviewer">
-                                <h4>Anjali P.</h4>
-                                <span>Bride</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Review 6 (Duplicate 3) -->
-                    <div class="review-card">
-                        <div class="review-img-wrapper">
-                            <img src="assets/images/testimonials/rahul.webp" alt="Rahul S." class="review-avatar"
-                                loading="lazy">
-                        </div>
-                        <div class="review-body">
-                            <span class="quote-icon">“</span>
-                            <p class="review-text">"Sharpest fades and beard grooming in town. No one else understands
-                                facial structure and detail like the stylists here. My go-to for shoots."</p>
-                            <span class="quote-icon-end">”</span>
-                            <div class="reviewer">
-                                <h4>Rahul S.</h4>
-                                <span>Actor</span>
-                            </div>
+                    <!-- Column 3: Speed Slow -->
+                    <div class="marquee-col marquee-up">
+                        <div class="marquee-track">
+                            <img src="assets/images/moments/m4.webp" alt="Moment 7" loading="lazy">
+                            <img src="assets/images/moments/m5.webp" alt="Moment 8" loading="lazy">
+                            <img src="assets/images/moments/m6.webp" alt="Moment 9" loading="lazy">
                         </div>
                     </div>
                 </div>
-
-                <button class="slider-btn next-btn" aria-label="Next">→</button>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Premium Footer -->
-    <footer class="premium-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <!-- Col 1: Brand -->
-                <div class="footer-col">
-                    <a href="index.html" class="footer-logo">
-                        <img src="assets/images/logo-gold.webp" alt="Roxy Zaks Luxe" class="logo-img"
-                            loading="lazy"></a>
-                    <p class="footer-desc">Experience the pinnacle of hair and beauty luxury. Where artistry meets
-                        relaxation, 24 hours a day.</p>
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section testimonials-section">
+            <div class="container text-center">
+                <h2 class="fade-up">Client <span class="text-gold">Love</span></h2>
+                <p class="section-desc fade-up">Hear from our cherished clients about their Roxy Zaks experience.</p>
+
+                <div class="testimonials-slider-container">
+                    <button class="slider-btn prev-btn" aria-label="Previous">←</button>
+
+                    <div class="testimonials-track">
+                        <!-- Review 1 -->
+                        <div class="review-card">
+                            <div class="review-img-wrapper">
+                                <img src="assets/images/testimonials/aisha.webp" alt="Aisha R" class="review-avatar"
+                                    loading="lazy">
+                            </div>
+                            <div class="review-body">
+                                <span class="quote-icon">“</span>
+                                <p class="review-text">"The Balayage work here is phenomenal. My stylist spent time
+                                    understanding exactly the tone I wanted, and the result is the most natural
+                                    sun-kissed
+                                    hair."</p>
+                                <span class="quote-icon-end">”</span>
+                                <div class="reviewer">
+                                    <h4>Aisha R.</h4>
+                                    <span>Regular Client</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="review-card">
+                            <div class="review-img-wrapper">
+                                <img src="assets/images/testimonials/sneha.webp" alt="Sneha M" class="review-avatar"
+                                    loading="lazy">
+                            </div>
+                            <div class="review-body">
+                                <span class="quote-icon">“</span>
+                                <p class="review-text">"Had a Keratin treatment with Stylist Anas. The way he restored
+                                    my
+                                    heat-damaged hair is magic. The 24/7 service is perfect for my schedule!"</p>
+                                <span class="quote-icon-end">”</span>
+                                <div class="reviewer">
+                                    <h4>Sneha M.</h4>
+                                    <span>Beauty Enthusiast</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="review-card">
+                            <div class="review-img-wrapper">
+                                <img src="assets/images/testimonials/drsuneesh.webp" alt="Dr. Suneesh"
+                                    class="review-avatar" loading="lazy">
+                            </div>
+                            <div class="review-body">
+                                <span class="quote-icon">“</span>
+                                <p class="review-text">"Their HydraFacial treatment using premium products left my skin
+                                    glowing. As a doctor, I'm impressed with their immaculate hygiene standards."</p>
+                                <span class="quote-icon-end">”</span>
+                                <div class="reviewer">
+                                    <h4>Dr. Suneesh</h4>
+                                    <span>Dermatologist</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 4 (Duplicate 1) -->
+                        <div class="review-card">
+                            <div class="review-img-wrapper">
+                                <img src="assets/images/testimonials/meera.webp" alt="Meera K." class="review-avatar"
+                                    loading="lazy">
+                            </div>
+                            <div class="review-body">
+                                <span class="quote-icon">“</span>
+                                <p class="review-text">"The Deep Tissue Massage here is more than just a spa service;
+                                    it's a
+                                    healing experience. The ambiance shifts you into immediate relaxation."</p>
+                                <span class="quote-icon-end">”</span>
+                                <div class="reviewer">
+                                    <h4>Meera K.</h4>
+                                    <span>Wellness Lover</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 5 (Duplicate 2) -->
+                        <div class="review-card">
+                            <div class="review-img-wrapper">
+                                <img src="assets/images/testimonials/anjali.webp" alt="Anjali P." class="review-avatar"
+                                    loading="lazy">
+                            </div>
+                            <div class="review-body">
+                                <span class="quote-icon">“</span>
+                                <p class="review-text">"My bridal makeup was absolute perfection. They balanced the
+                                    traditional look with a modern dewy finish that lasted the entire day."</p>
+                                <span class="quote-icon-end">”</span>
+                                <div class="reviewer">
+                                    <h4>Anjali P.</h4>
+                                    <span>Bride</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 6 (Duplicate 3) -->
+                        <div class="review-card">
+                            <div class="review-img-wrapper">
+                                <img src="assets/images/testimonials/rahul.webp" alt="Rahul S." class="review-avatar"
+                                    loading="lazy">
+                            </div>
+                            <div class="review-body">
+                                <span class="quote-icon">“</span>
+                                <p class="review-text">"Sharpest fades and beard grooming in town. No one else
+                                    understands
+                                    facial structure and detail like the stylists here. My go-to for shoots."</p>
+                                <span class="quote-icon-end">”</span>
+                                <div class="reviewer">
+                                    <h4>Rahul S.</h4>
+                                    <span>Actor</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="slider-btn next-btn" aria-label="Next">→</button>
                 </div>
+            </div>
+        </section>
 
-                <!-- Col 2: Quick Links -->
-                <div class="footer-col">
-                    <h4>Explore</h4>
-                    <ul class="footer-links">
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="services.html">Our Services</a></li>
-                        <li><a href="#locations">Locations</a></li>
-                        <li><a href="index.html#contact">Contact</a></li>
-                    </ul>
-                </div>
+        <!-- Premium Footer -->
+        <footer class="premium-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- Col 1: Brand -->
+                    <div class="footer-col">
+                        <a href="index.html" class="footer-logo">
+                            <img src="assets/images/logo-gold.webp" alt="Roxy Zaks Luxe" class="logo-img"
+                                loading="lazy"></a>
+                        <p class="footer-desc">Experience the pinnacle of hair and beauty luxury. Where artistry meets
+                            relaxation, 24 hours a day.</p>
+                    </div>
 
-                <!-- Col 3: Newsletter (Moved to 3rd col) -->
-                <div class="footer-col" style="grid-column: span 2;">
-                    <h4>Stay Connected</h4>
-                    <!-- <p class="footer-desc">Subscribe for exclusive offers and beauty tips.</p>
+                    <!-- Col 2: Quick Links -->
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <ul class="footer-links">
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="services.html">Our Services</a></li>
+                            <li><a href="#locations">Locations</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Col 3: Newsletter (Moved to 3rd col) -->
+                    <div class="footer-col" style="grid-column: span 2;">
+                        <h4>Stay Connected</h4>
+                        <!-- <p class="footer-desc">Subscribe for exclusive offers and beauty tips.</p>
                     <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
                         <input type="email" placeholder="Your Email" class="newsletter-input" required>
                         <div class="form-status"></div>
                 <button type="submit" class="btn-small-gold">Go</button>
                     </form> -->
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Roxy Zaks Luxe Salon. All Rights Reserved.</p>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2024 Roxy Zaks Luxe Salon. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+        </footer>
     </div>
 
     <!-- Booking Modal -->

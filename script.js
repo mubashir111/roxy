@@ -659,21 +659,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (branchCarousel && branchTrack && prevBranchBtn && nextBranchBtn) {
         let scrollAmount = 0;
-        const card = branchTrack.querySelector('.branch-card');
-        const cardWidth = card ? card.offsetWidth + 30 : 350; // width + gap
+
+        const getCardWidth = () => {
+            const card = branchTrack.querySelector('.branch-card');
+            const style = window.getComputedStyle(branchTrack);
+            const gap = parseInt(style.gap) || 30;
+            return card ? card.offsetWidth + gap : 350;
+        };
+
+        const updateTrack = () => {
+            const maxScroll = branchTrack.scrollWidth - branchCarousel.offsetWidth;
+            scrollAmount = Math.max(0, Math.min(scrollAmount, maxScroll));
+            branchTrack.style.transform = `translateX(-${scrollAmount}px)`;
+        };
 
         nextBranchBtn.addEventListener('click', () => {
-            const maxScroll = branchTrack.scrollWidth - branchCarousel.offsetWidth;
-            scrollAmount = Math.min(scrollAmount + cardWidth, maxScroll);
-            branchTrack.style.transform = `translateX(-${scrollAmount}px)`;
+            scrollAmount += getCardWidth();
+            updateTrack();
         });
 
         prevBranchBtn.addEventListener('click', () => {
-            scrollAmount = Math.max(scrollAmount - cardWidth, 0);
-            branchTrack.style.transform = `translateX(-${scrollAmount}px)`;
+            scrollAmount -= getCardWidth();
+            updateTrack();
         });
 
-        // Resize handler to reset if needed
+        // Touch Swipe Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        branchTrack.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        branchTrack.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        const handleSwipe = () => {
+            const swipeThreshold = 50;
+            if (touchStartX - touchEndX > swipeThreshold) {
+                scrollAmount += getCardWidth();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                scrollAmount -= getCardWidth();
+            }
+            updateTrack();
+        };
+
         window.addEventListener('resize', () => {
             scrollAmount = 0;
             branchTrack.style.transform = `translateX(0)`;
