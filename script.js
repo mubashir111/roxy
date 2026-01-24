@@ -536,10 +536,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Custom Cursor Interaction (Optimized) ---
     const cursor = document.querySelector('.cursor-dot');
+    const customClickCursor = document.querySelector('.custom-cursor');
     const heroTextContainer = document.querySelector('.hero-text');
 
     // Other targets for simple scale effect
-    const simpleHoverTargets = document.querySelectorAll('a, button, .video-frame, .service-card-modern, .hero-subtitle, .brand-logo');
+    const simpleHoverTargets = document.querySelectorAll('a, button, .video-frame, .hero-subtitle, .brand-logo');
+    const signatureCards = document.querySelectorAll('.service-card-modern');
 
     if (cursor) {
         let mouseX = 0;
@@ -547,8 +549,6 @@ document.addEventListener('DOMContentLoaded', () => {
         let cursorX = 0;
         let cursorY = 0;
 
-        let activeSpotlightGroup = null;
-        let activeSpotlightOverlay = null;
         let activeSpotlightRect = null;
 
         // Consolidated Global Mouse Move Listener
@@ -556,14 +556,10 @@ document.addEventListener('DOMContentLoaded', () => {
             mouseX = e.clientX;
             mouseY = e.clientY;
 
-            // Handle Spotlight Logic efficiently within global listener
-            if (activeSpotlightOverlay && activeSpotlightRect) {
-                // No getBoundingClientRect here, uses cached rect from mouseenter
-                const x = e.clientX - activeSpotlightRect.left;
-                const y = e.clientY - activeSpotlightRect.top;
-
-                activeSpotlightOverlay.style.setProperty('--spotlight-x', `${x}px`);
-                activeSpotlightOverlay.style.setProperty('--spotlight-y', `${y}px`);
+            // Update custom click cursor position immediately
+            if (customClickCursor) {
+                customClickCursor.style.left = `${mouseX}px`;
+                customClickCursor.style.top = `${mouseY}px`;
             }
         });
 
@@ -582,11 +578,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         animateCursor();
 
-
-        // Optimized Spotlight Setup - REMOVED per user request
-        // const spotlightGroups = document.querySelectorAll('.spotlight-group'); ...
-
-
         // Simple Hover Effects
         simpleHoverTargets.forEach(el => {
             el.addEventListener('mouseenter', () => {
@@ -596,6 +587,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 cursor.classList.remove('active');
             });
         });
+
+        // Signature Cards Special Cursor (Event Delegation)
+        const servicesTrack = document.querySelector('.services-track');
+        if (servicesTrack) {
+            servicesTrack.addEventListener('mouseover', (e) => {
+                const card = e.target.closest('.service-card-modern');
+                if (card) {
+                    if (customClickCursor) customClickCursor.classList.add('active');
+                    cursor.style.opacity = '0'; // Hide small dot
+                }
+            });
+            servicesTrack.addEventListener('mouseout', (e) => {
+                const card = e.target.closest('.service-card-modern');
+                if (card) {
+                    if (customClickCursor) customClickCursor.classList.remove('active');
+                    cursor.style.opacity = '1'; // Show small dot
+                }
+            });
+        }
     }
 
     // --- Gallery View More Logic (Limit to 3) ---
