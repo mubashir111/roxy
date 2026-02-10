@@ -502,7 +502,7 @@ header.scrolled {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.4);
   /* Darken video to let text pop, background is global */
   z-index: 1;
 }
